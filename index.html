@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خود سازی اکیڈمی — Khud Saazi Academy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f1a;
+      --surface: #1a1a2e;
+      --surface2: #16213e;
+      --surface3: #1e2a45;
+      --border: rgba(255,255,255,0.08);
+      --text: #e8e8f0;
+      --text2: #a0a0b8;
+      --text3: #606078;
+      --accent: #6366f1;
+      --accent2: #818cf8;
+      --gold: #f59e0b;
+      --teal: #0d9488;
+      --rose: #e11d48;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f3460 100%);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(99,102,241,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .header-logo { font-size: 3rem; margin-bottom: 0.75rem; }
+    .header-title-ur {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #a78bfa;
+      margin-bottom: 0.25rem;
+    }
+    .header-title-en {
+      font-size: 1rem;
+      color: var(--text3);
+      font-weight: 400;
+      margin-bottom: 1rem;
+      direction: ltr;
+    }
+    .header-tagline {
+      font-size: 0.9rem;
+      color: var(--text2);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 1.25rem 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text2);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-btn .ur { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .nav-btn .en { font-size: 0.65rem; color: var(--text3); }
+    .nav-btn:hover { border-color: var(--accent); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .nav-btn.active .ur,
+    .nav-btn.active .en { color: white; }
+
+    /* MAIN */
+    .main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    /* SECTIONS */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-accent { border-left: 3px solid var(--accent); }
+    .card-gold { border-left: 3px solid var(--gold); }
+    .card-teal { border-left: 3px solid var(--teal); }
+    .card-rose { border-left: 3px solid var(--rose); }
+
+    /* TEXT */
+    .label-ur {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .label-en {
+      font-size: 0.72rem;
+      color: var(--text3);
+      display: block;
+      direction: ltr;
+      margin-bottom: 0.85rem;
+    }
+    .body-ur {
+      font-size: 0.92rem;
+      color: var(--text2);
+      line-height: 1.85;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .body-en {
+      font-size: 0.76rem;
+      color: var(--text3);
+      direction: ltr;
+      display: block;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* LESSON HEADER */
+    .lesson-hd {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1rem;
+    }
+    .lesson-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1rem 0;
+    }
+
+    /* QUOTE */
+    .quote {
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+    }
+    .quote-author {
+      font-size: 0.68rem;
+      color: var(--text3);
+      direction: ltr;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* PILLS */
+    .pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 3px 3px 0 0;
+    }
+    .pill-purple { background: rgba(99,102,241,0.15); color: #a78bfa; }
+    .pill-gold { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .pill-teal { background: rgba(13,148,136,0.15); color: #2dd4bf; }
+
+    /* SKILL LIST */
+    .skill-list { list-style: none; }
+    .skill-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-item:last-child { border-bottom: none; }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* PROGRESS */
+    .progress-wrap {
+      background: var(--surface2);
+      border-radius: 99px;
+      height: 6px;
+      margin: 0.75rem 0 0.3rem;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: #4f46e5; }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent2);
+      border: 1px solid var(--accent);
+    }
+    .btn-outline:hover { background: rgba(99,102,241,0.1); }
+    .btn-block { display: block; width: 100%; text-align: center; margin-top: 0.75rem; }
+
+    /* TIME GRID */
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 1rem 0;
+    }
+    .time-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .time-icon { font-size: 1.6rem; margin-bottom: 0.4rem; display: block; }
+    .time-label-ur { font-size: 0.85rem; font-weight: 700; display: block; color: var(--text); }
+    .time-label-en { font-size: 0.65rem; color: var(--text3); display: block; direction: ltr; margin: 2px 0; }
+    .time-slot { font-size: 0.75rem; color: var(--accent2); font-weight: 600; display: block; margin-top: 4px; direction: ltr; }
+
+    /* CODE BOX */
+    .code-box {
+      background: #0d1117;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      color: #58d68d;
+      direction: ltr;
+      margin: 0.5rem 0;
+      overflow-x: auto;
+    }
+    .code-label {
+      font-size: 0.65rem;
+      color: var(--text3);
+      direction: ltr;
+      margin-bottom: 4px;
+      display: block;
+      font-family: monospace;
+    }
+
+    /* ROADMAP STEPS */
+    .roadmap { position: relative; padding-right: 1.5rem; }
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--teal));
+      border-radius: 2px;
+    }
+    .roadmap-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+    .roadmap-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--accent);
+      color: var(--accent2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .roadmap-num.done { background: var(--accent); color: white; border-color: var(--accent); }
+
+    /* IKIGAI GRID */
+    .ikigai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 1rem 0;
+    }
+    .ikigai-cell {
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .ik-love { background: rgba(225,29,72,0.12); border: 1px solid rgba(225,29,72,0.25); }
+    .ik-good { background: rgba(13,148,136,0.12); border: 1px solid rgba(13,148,136,0.25); }
+    .ik-need { background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.25); }
+    .ik-paid { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.25); }
+    .ik-icon { font-size: 1.4rem; display: block; margin-bottom: 0.3rem; }
+    .ik-title-ur { font-size: 0.8rem; font-weight: 700; display: block; color: var(--text); }
+    .ik-title-en { font-size: 0.62rem; color: var(--text3); display: block; direction: ltr; margin: 2px 0; }
+    .ik-val { font-size: 0.7rem; color: var(--text2); display: block; margin-top: 4px; }
+
+    /* NIETZSCHE CONCEPTS */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 1rem 0;
+    }
+    .concept-card {
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 1.1rem;
+      border: 1px solid var(--border);
+    }
+    .concept-icon { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; }
+    .concept-name { font-size: 0.72rem; color: var(--text3); direction: ltr; display: block; margin-bottom: 0.25rem; font-style: italic; }
+    .concept-ur { font-size: 0.9rem; font-weight: 700; display: block; color: var(--text); margin-bottom: 0.4rem; }
+    .concept-body { font-size: 0.78rem; color: var(--text2); line-height: 1.7; }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    .footer p { font-size: 0.75rem; color: var(--text3); margin-bottom: 4px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      .header-title-ur { font-size: 1.7rem; }
+      .nav-btn { padding: 0.45rem 0.65rem; font-size: 0.75rem; }
+      .ikigai-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">🌱</div>
+  <div class="header-title-ur">خود سازی اکیڈمی</div>
+  <div class="header-title-en">Khud Saazi Academy — Self-Mastery Platform</div>
+  <div class="header-tagline">سسٹم سے ہٹ کر سوچو · اپنا مقصد پہچانو · خود پر کام کرو</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('values', this)">
+    <span class="ur">قدریں</span>
+    <span class="en">Values</span>
+  </button>
+  <button class="nav-btn" onclick="show('maqsad', this)">
+    <span class="ur">مقصد</span>
+    <span class="en">Purpose</span>
+  </button>
+  <button class="nav-btn" onclick="show('claude', this)">
+    <span class="ur">کلاڈ AI</span>
+    <span class="en">Claude Skills</span>
+  </button>
+  <button class="nav-btn" onclick="show('time', this)">
+    <span class="ur">وقت</span>
+    <span class="en">Time</span>
+  </button>
+  <button class="nav-btn" onclick="show('nietzsche', this)">
+    <span class="ur">فلسفہ</span>
+    <span class="en">Philosophy</span>
+  </button>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SECTION: VALUES -->
+  <div id="sec-values" class="section active">
+
+    <div class="card card-accent">
+      <div class="lesson-hd">
+        <div class="lesson-num">01</div>
+        <div>
+          <span class="label-ur">سسٹم سے ہٹ کر سوچنا کیا ہے؟</span>
+          <span class="label-en">What does thinking outside the system mean?</span>
+        </div>
+      </div>
+      <span class="body-ur">ہم سب کسی نہ کسی "سسٹم" میں پیدا ہوتے ہیں — خاندان، معاشرہ، یا ادارے کا۔ سسٹم ہمیں سکھاتا ہے کہ کیا سوچنا ہے۔ لیکن اصل سوال یہ ہے: تم کیوں بنے ہو؟ تمہارا اپنا مقصد کیا ہے؟</span>
+      <span class="body-en">We all enter some "system" — family, society, institution. The system teaches what to think. But the real question is: why were YOU created? What is YOUR personal purpose?</span>
+      <hr class="divider">
+      <div class="quote">
+        <span class="body-ur" style="font-style:italic; font-size:0.88rem;">"بھیڑ کے ساتھ چلنا آسان ہے، مگر اپنا راستہ بنانا ہی اصل زندگی ہے"</span>
+        <span class="quote-author">— خود سازی اصول</span>
+      </div>
+      <div style="margin-top:0.85rem;">
+        <span class="pill pill-purple">قدر #1</span>
+        <span class="pill pill-gold">خود آگاہی</span>
+        <span class="pill pill-teal">آزاد سوچ</span>
+      </div>
+    </div>
+
+    <div class="card card-gold">
+      <div class="lesson-hd">
+        <div class="lesson-num" style="background:var(--gold);">02</div>
+        <div>
+          <span class="label-ur">تمہاری 3 بنیادی قدریں</span>
+          <span class="label-en">Your 3 core values — find them</span>
+        </div>
+      </div>
+      <span class="body-ur">ہر انسان کے اندر کچھ قدریں ہوتی ہیں جو اُسے چلاتی ہیں۔ جو کام کرتے وقت تمہیں سکون ملے، یا جو چیز چھوٹنے پر تکلیف ہو — وہی تمہاری قدر ہے۔</span>
+      <span class="body-en">Every person has core values that drive them. The activity that gives you peace, or whose absence causes pain — that is your value.</span>
+      <hr class="divider">
+      <ul class="skill-list">
+        <li class="skill-item">
+          <div class="dot" style="background:var(--gold);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin-bottom:0;">خدمت — Khidmat (Service)</span>
+            <span class="body-en" style="font-style:normal; margin:0;">Serving God's creation as your highest purpose</span>
+          </div>
+        </li>
+        <li class="skill-item">
+          <div class="dot" style="background:var(--gold);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin-bottom:0;">صداقت — Sidaqat (Honesty)</span>
+            <span class="body-en" style="font-style:normal; margin:0;">Being true to yourself even under pressure</span>
+          </div>
+        </li>
+        <li class="skill-item">
+          <div class="dot" style="background:var(--gold);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin-bottom:0;">ترقی — Taraqqi (Growth)</span>
+            <span class="body-en" style="font-style:normal; margin:0;">Becoming better every single day</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card card-teal">
+      <div class="lesson-hd">
+        <div class="lesson-num" style="background:var(--teal);">03</div>
+        <div>
+          <span class="label-ur">قدر بمقابلہ ضرورت</span>
+          <span class="label-en">Value vs. Need — understanding the difference</span>
+        </div>
+      </div>
+      <span class="body-ur">پیسہ ایک ضرورت ہے، قدر نہیں۔ آزادی ایک قدر ہے۔ جو چیز تمہیں زندہ رکھے وہ ضرورت ہے — جو تمہیں زندگی کا مزہ دے وہ قدر ہے۔</span>
+      <span class="body-en">Money is a need, not a value. Freedom is a value. What keeps you alive is a need — what makes life meaningful is a value.</span>
+    </div>
+
+  </div>
+
+  <!-- SECTION: MAQSAD -->
+  <div id="sec-maqsad" class="section">
+
+    <div class="card card-accent">
+      <span class="label-ur">تم کیوں بنے ہو؟ — اپنا مقصد تلاش کرو</span>
+      <span class="label-en">Why were you created? — Finding your Maqsad (Purpose)</span>
+      <div class="progress-wrap">
+        <div class="progress-fill" style="width:35%;"></div>
+      </div>
+      <span style="font-size:0.7rem; color:var(--text3);">35% — مقصد سفر جاری ہے</span>
+    </div>
+
+    <div class="card card-gold">
+      <div class="lesson-hd">
+        <div class="lesson-num" style="background:var(--gold); font-size:1rem;">🌟</div>
+        <div>
+          <span class="label-ur">اکیا آئی — جاپانی فلسفہ</span>
+          <span class="label-en">Ikigai — 4 circles where your purpose lives</span>
+        </div>
+      </div>
+      <span class="body-ur">تمہارا مقصد وہاں ہے جہاں یہ چار چیزیں ملتی ہیں:</span>
+      <div class="ikigai-grid">
+        <div class="ikigai-cell ik-love">
+          <span class="ik-icon">❤️</span>
+          <span class="ik-title-ur">جو تم پسند کرتے ہو</span>
+          <span class="ik-title-en">What you LOVE</span>
+          <span class="ik-val">AI · نفسیات · خدمت · جانور</span>
+        </div>
+        <div class="ikigai-cell ik-good">
+          <span class="ik-icon">⚡</span>
+          <span class="ik-title-ur">جس میں تم اچھے ہو</span>
+          <span class="ik-title-en">What you're GOOD AT</span>
+          <span class="ik-val">Food service · سیکھنا · قیادت</span>
+        </div>
+        <div class="ikigai-cell ik-need">
+          <span class="ik-icon">🌍</span>
+          <span class="ik-title-ur">دنیا کو ضرورت</span>
+          <span class="ik-title-en">What the WORLD NEEDS</span>
+          <span class="ik-val">AI tools for everyday people</span>
+        </div>
+        <div class="ikigai-cell ik-paid">
+          <span class="ik-icon">💡</span>
+          <span class="ik-title-ur">جس سے پیسہ ملے</span>
+          <span class="ik-title-en">What you can be PAID for</span>
+          <span class="ik-val">AI consulting · F&B management</span>
+        </div>
+      </div>
+      <div class="quote" style="margin-top:0.75rem; text-align:center;">
+        <span class="label-ur" style="font-size:0.82rem; color:var(--gold); margin:0;">تمہارا Ikigai:</span>
+        <span class="body-ur" style="font-size:0.85rem; margin:0; margin-top:4px;">AI کو استعمال کرتے ہوئے عام لوگوں کی زندگی بہتر بنانا</span>
+        <span class="body-en" style="margin:0; font-style:normal;">Using AI to improve the lives of ordinary people who can't afford experts</span>
+      </div>
+    </div>
+
+    <div class="card card-rose">
+      <span class="label-ur">تمہارا ذاتی مقصد</span>
+      <span class="label-en">Your personal Maqsad statement</span>
+      <div class="quote" style="margin-top:0.75rem;">
+        <span class="body-ur" style="font-size:0.9rem; font-weight:600; color:var(--text);">"اللہ کو ہماری مدد کی ضرورت نہیں — مگر اس کی مخلوق کو ہے۔ جب ہم مخلوق کی خدمت کریں تو خالق خوش ہوتا ہے۔"</span>
+        <span class="quote-author">— شہاب عالم · Shahab Alam</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION: CLAUDE SKILLS -->
+  <div id="sec-claude" class="section">
+
+    <div class="card card-accent">
+      <span class="label-ur">Claude AI کے ساتھ کام کرنا سیکھو</span>
+      <span class="label-en">Learn to work with Claude AI — from beginner to builder</span>
+      <div class="progress-wrap">
+        <div class="progress-fill" style="width:20%;"></div>
+      </div>
+      <span style="font-size:0.7rem; color:var(--text3);">Level 1 of 5 — شروع ہو جاؤ</span>
+    </div>
+
+    <div class="card">
+      <div class="lesson-hd">
+        <div class="lesson-num">1</div>
+        <div>
+          <span class="label-ur">Prompt کیا ہے؟</span>
+          <span class="label-en">Lesson 1: What is a Prompt?</span>
+        </div>
+      </div>
+      <span class="body-ur">Prompt وہ ہدایت ہے جو تم Claude کو دیتے ہو۔ جتنی واضح ہدایت، اتنا بہتر جواب۔ سوچو جیسے کسی ہوشیار ساتھی کو کام سمجھا رہے ہو۔</span>
+      <span class="body-en">A prompt is the instruction you give Claude. The clearer the instruction, the better the response. Think of it as briefing a very smart colleague.</span>
+      <hr class="divider">
+      <span class="code-label">❌ خراب Prompt (Bad)</span>
+      <div class="code-box" style="color:#ff6b6b;">"help me with job"</div>
+      <span class="code-label" style="margin-top:0.5rem;">✅ اچھا Prompt (Good)</span>
+      <div class="code-box">"I'm a food service worker with 3.5 years experience at KFC. Help me write a Europass CV for a Kitchen Supervisor role in Malta. Professional tone, under 2 pages."</div>
+    </div>
+
+    <div class="card card-teal">
+      <div class="lesson-hd">
+        <div class="lesson-num" style="background:var(--teal);">2</div>
+        <div>
+          <span class="label-ur">Prompt کے 4 حصے</span>
+          <span class="label-en">Lesson 2: 4 parts of a great prompt</span>
+        </div>
+      </div>
+      <ul class="skill-list">
+        <li class="skill-item">
+          <div class="dot" style="background:var(--teal);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.85rem; margin:0;">🎭 کردار — Role</span>
+            <span class="body-en" style="margin:0; font-style:normal;">"You are an expert CV writer for food service workers..."</span>
+          </div>
+        </li>
+        <li class="skill-item">
+          <div class="dot" style="background:var(--teal);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.85rem; margin:0;">📋 کام — Task</span>
+            <span class="body-en" style="margin:0; font-style:normal;">"Write a professional CV for a Malta application"</span>
+          </div>
+        </li>
+        <li class="skill-item">
+          <div class="dot" style="background:var(--teal);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.85rem; margin:0;">📝 تفصیل — Context</span>
+            <span class="body-en" style="margin:0; font-style:normal;">"I have 3.5 years at KFC in Qatar and Pakistan..."</span>
+          </div>
+        </li>
+        <li class="skill-item">
+          <div class="dot" style="background:var(--teal);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.85rem; margin:0;">🎯 فارمیٹ — Format</span>
+            <span class="body-en" style="margin:0; font-style:normal;">"Europass format, 2 pages max, bullet points"</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card card-accent">
+      <span class="label-ur">سکل روڈ میپ — 5 مراحل</span>
+      <span class="label-en">Your AI Skill Roadmap — 5 Levels to Software Builder</span>
+      <div class="roadmap" style="margin-top:1.25rem;">
+        <div class="roadmap-step">
+          <div class="roadmap-num done">1</div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin:0;">Claude کو سمجھو</span>
+            <span class="body-en" style="margin:0; font-style:normal;">Prompting · Context · Roles · System prompts</span>
+          </div>
+        </div>
+        <div class="roadmap-step">
+          <div class="roadmap-num">2</div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin:0;">n8n Automation</span>
+            <span class="body-en" style="margin:0; font-style:normal;">WhatsApp bots · Google Sheets · Workflows</span>
+          </div>
+        </div>
+        <div class="roadmap-step">
+          <div class="roadmap-num">3</div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin:0;">HTML · CSS · JavaScript</span>
+            <span class="body-en" style="margin:0; font-style:normal;">Build real web tools · AI-powered pages</span>
+          </div>
+        </div>
+        <div class="roadmap-step">
+          <div class="roadmap-num">4</div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin:0;">API Integration</span>
+            <span class="body-en" style="margin:0; font-style:normal;">Connect Claude to real world systems</span>
+          </div>
+        </div>
+        <div class="roadmap-step" style="margin-bottom:0;">
+          <div class="roadmap-num" style="border-color:var(--gold); color:var(--gold);">5</div>
+          <div>
+            <span class="label-ur" style="font-size:0.88rem; margin:0; color:var(--gold);">AI Products بناؤ 🚀</span>
+            <span class="body-en" style="margin:0; font-style:normal;">Launch tools that help others earn and learn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION: TIME -->
+  <div id="sec-time" class="section">
+
+    <div class="card card-accent">
+      <span class="label-ur">وقت سب سے قیمتی سرمایہ ہے</span>
+      <span class="label-en">Time is your most valuable asset — spend it like a CEO</span>
+    </div>
+
+    <div class="time-grid">
+      <div class="time-card">
+        <span class="time-icon">🌅</span>
+        <span class="time-label-ur">صبح کا وقت</span>
+        <span class="time-label-en">Morning Block</span>
+        <span class="time-slot">5:00 – 7:00 AM</span>
+        <span class="body-en" style="font-size:0.68rem; margin-top:6px; display:block;">Quran · Reading · Planning</span>
+      </div>
+      <div class="time-card">
+        <span class="time-icon">⚙️</span>
+        <span class="time-label-ur">گہرا کام</span>
+        <span class="time-label-en">Deep Work</span>
+        <span class="time-slot">9:00 AM – 2:00 PM</span>
+        <span class="body-en" style="font-size:0.68rem; margin-top:6px; display:block;">Go Crispy · Excellence</span>
+      </div>
+      <div class="time-card">
+        <span class="time-icon">🤖</span>
+        <span class="time-label-ur">AI سیکھنا</span>
+        <span class="time-label-en">Skill Time</span>
+        <span class="time-slot">6:00 – 8:00 PM</span>
+        <span class="body-en" style="font-size:0.68rem; margin-top:6px; display:block;">Claude · n8n · Projects</span>
+      </div>
+      <div class="time-card">
+        <span class="time-icon">🌙</span>
+        <span class="time-label-ur">رات کا جائزہ</span>
+        <span class="time-label-en">Evening Review</span>
+        <span class="time-slot">9:30 – 10:30 PM</span>
+        <span class="body-en" style="font-size:0.68rem; margin-top:6px; display:block;">Journal · Next day plan</span>
+      </div>
+    </div>
+
+    <div class="card card-gold">
+      <div class="lesson-hd">
+        <div class="lesson-num" style="background:var(--gold); font-size:1rem;">⏳</div>
+        <div>
+          <span class="label-ur">Nietzsche کا وقت اصول — Amor Fati</span>
+          <span class="label-en">Love of fate — accept time you cannot change</span>
+        </div>
+      </div>
+      <span class="body-ur">جو وقت گزر گیا اُسے قبول کرو — نہ پچھتاوا، نہ افسوس۔ صرف اگلے لمحے کو بہتر بناؤ۔ یہی Amor Fati ہے — اپنے مقدر سے محبت۔</span>
+      <span class="body-en">Accept what has passed — no regret, no sorrow. Only make the next moment better. This is Amor Fati — love of fate.</span>
+    </div>
+
+    <div class="card card-teal">
+      <span class="label-ur">80/20 اصول — پریٹو کا قانون</span>
+      <span class="label-en">Pareto Principle — 20% effort gives 80% results</span>
+      <span class="body-ur">تمہارے 20% کام تمہیں 80% نتائج دیتے ہیں۔ پہچانو وہ 20% کون سا ہے — اور باقی کو کم کرو یا ختم کرو۔</span>
+      <span class="body-en">20% of your actions produce 80% of your results. Identify that 20% — and reduce or eliminate the rest.</span>
+      <hr class="divider">
+      <ul class="skill-list">
+        <li class="skill-item">
+          <div class="dot" style="background:var(--teal);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.82rem; margin:0;">✅ کرو: Claude skills + CV + n8n projects</span>
+          </div>
+        </li>
+        <li class="skill-item">
+          <div class="dot" style="background:var(--rose);"></div>
+          <div>
+            <span class="label-ur" style="font-size:0.82rem; margin:0; color:#fb7185;">❌ کم کرو: بے مقصد scrolling + TV</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- SECTION: PHILOSOPHY -->
+  <div id="sec-nietzsche" class="section">
+
+    <div class="card card-accent">
+      <span class="label-ur">نطشے کا فلسفہ — آسان اردو میں</span>
+      <span class="label-en">Nietzsche's philosophy explained in simple Urdu — for everyday life</span>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <span class="concept-icon">⚡</span>
+        <span class="concept-name">Will to Power</span>
+        <span class="concept-ur">اقتدارِ خود</span>
+        <span class="concept-body body-ur" style="font-size:0.8rem;">خود پر کنٹرول، اپنی کمزوریوں کو جاننا، اور ہر دن سے بہتر بننا۔ دوسروں پر راج نہیں — خود پر قابو۔</span>
+        <span class="body-en" style="margin-top:6px; display:block;">Self-mastery, not power over others. Know your weaknesses and overcome them daily.</span>
+      </div>
+      <div class="concept-card">
+        <span class="concept-icon">🔁</span>
+        <span class="concept-name">Eternal Recurrence</span>
+        <span class="concept-ur">ابدی واپسی</span>
+        <span class="concept-body body-ur" style="font-size:0.8rem;">اگر تمہیں یہ زندگی بار بار دہرانی ہو — کیا تم خوش ہو گے؟ اگر نہیں، تو ابھی بدلو۔</span>
+        <span class="body-en" style="margin-top:6px; display:block;">If you had to live this exact life forever — would you be happy? If not, change now.</span>
+      </div>
+      <div class="concept-card">
+        <span class="concept-icon">🦅</span>
+        <span class="concept-name">Übermensch</span>
+        <span class="concept-ur">سپر انسان</span>
+        <span class="concept-body body-ur" style="font-size:0.8rem;">وہ جو خود اپنی قدریں بناتا ہے، سسٹم کے بجائے اپنے اصولوں پر چلتا ہے۔</span>
+        <span class="body-en" style="margin-top:6px; display:block;">Someone who creates their own values and lives by their own principles, not society's.</span>
+      </div>
+      <div class="concept-card">
+        <span class="concept-icon">❤️‍🔥</span>
+        <span class="concept-name">Amor Fati</span>
+        <span class="concept-ur">مقدر سے محبت</span>
+        <span class="concept-body body-ur" style="font-size:0.8rem;">جو ہوا وہ ہونا ہی تھا۔ نہ پچھتاوا، نہ غصہ۔ ہر چیز کو قبول کرو اور آگے بڑھو۔</span>
+        <span class="body-en" style="margin-top:6px; display:block;">Love your fate. What happened had to happen. No regret — accept and move forward.</span>
+      </div>
+    </div>
+
+    <div class="card card-teal">
+      <span class="label-ur">نطشے کا سوال — روزانہ پوچھو</span>
+      <span class="label-en">Nietzsche's daily question — ask yourself every morning</span>
+      <div class="quote" style="margin-top:0.85rem; text-align:center;">
+        <span class="body-ur" style="font-size:1rem; font-weight:700; color:var(--text);">"کیا میں وہ کام کر رہا ہوں جو مجھے کرنا چاہیے؟"</span>
+        <span class="body-en" style="font-style:normal; font-size:0.82rem; margin-top:8px; display:block;">"Am I doing the work that I was meant to do?"</span>
+      </div>
+    </div>
+
+    <div class="card card-rose">
+      <div class="lesson-hd">
+        <div class="lesson-num" style="background:var(--rose); font-size:1rem;">💡</div>
+        <div>
+          <span class="label-ur">نطشے + اسلام — دونوں کا نچوڑ</span>
+          <span class="label-en">Nietzsche + Islamic values — the synthesis</span>
+        </div>
+      </div>
+      <span class="body-ur">نطشے نے کہا: اپنی قدریں خود بناؤ۔ اسلام نے کہا: قدریں اللہ کی دی ہوئی ہیں، مگر ان پر عمل تمہارا اپنا ہے۔ دونوں کا نچوڑ: ایک مقصد کے ساتھ، خود کو ہر روز بہتر بناؤ — مخلوق کی خدمت میں۔</span>
+      <span class="body-en">Nietzsche said: create your own values. Islam says: values come from God, but acting on them is your own choice. Both agree: with a clear purpose, improve yourself daily — in service of creation.</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>🌱 خود سازی اکیڈمی — Khud Saazi Academy</p>
+  <p>Built with ❤️ for people who think beyond the system</p>
+  <p style="margin-top:8px; font-size:0.68rem; color:var(--text3);">Powered by Claude AI · Shahab Alam</p>
+</footer>
+
+<script>
+  function show(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + name).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
